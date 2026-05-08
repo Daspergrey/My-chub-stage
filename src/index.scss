@@ -10,9 +10,25 @@
 * {
   background-color: transparent !important;
   overflow: hidden !important;
+  box-sizing: border-box;
 }
 
 html, body, #root {
   margin: 0;
   padding: 0;
+}
+
+// RPG panel scrollable areas need overflow-y visible
+.rpg-scroll {
+  overflow-y: auto !important;
+}
+
+// Smooth transitions for panel open/close
+.rpg-panel-content {
+  transition: opacity 0.2s ease;
+}
+
+// Toggle button hover effect
+.rpg-toggle-btn:hover {
+  background: rgba(201, 168, 76, 0.15) !important;
 }

@@ -1,77 +1,79 @@
-# All of these fields are optional, as is this file itself,
-#   in which case these values can be managed in the UI.
+# RPG Stats Stage metadata
 
-# The name of the stage.
-# project_name: "Stage Template"
+project_name: "RPG Stats Stage"
+tagline: "Turn any chat into an RPG adventure with live stats, combat tracking, and party management."
+visibility: 'PUBLIC'
+position: 'ADJACENT'
 
-# A short tagline to show in search.
-# tagline: "A base template for all stages."
+tags:
+  - 'RPG'
+  - 'Stats'
+  - 'Combat'
+  - 'Adventure'
+  - 'Game'
 
-# 'PUBLIC', 'PRIVATE', or 'UNLISTED'.
-# visibility: 'PUBLIC'
-
-# 'ADJACENT' | 'NONE' | 'COVER' | 'FULLSCREEN'
-# 'ADJACENT' is default. The frame will display on the side of the
-#   chat on desktop and above/in the top half of the chat on mobile.
-# 'NONE' will not display, only run.
-# 'COVER' will, indeed, cover the chat history completely,
-#   but leave the text input box.
-# 'FULLSCREEN' will make nothing below the header bar
-#   show except for your stage.
-# position: 'ADJACENT'
-
-# Self-explanatory.
-# tags:
-#  - 'Stage'
-#  - 'Admin'
-#  - 'Template'
-#  - 'Base'
-
-# The schema of any user-supplied config.
-# If your stage requires a configuration but has no
-#   defined schema, it won't work.
 config_schema:
   type: object
   properties:
-    health:
+    playerClass:
+      type: string
+      default: 'Warrior'
+    difficulty:
+      type: string
+      default: 'Normal'
+    startingHp:
       type: integer
       default: 100
 
-# The schema of the state that you store.
-# This isn't needed even if you do store state,
-#   and is here more for future use cases to
-#   optimize storage.
 state_schema:
   init:
     type: object
     properties:
-      grid:
+      playerClass:
+        type: string
+      playerName:
         type: string
   message:
     type: object
     properties:
-      angry:
-        type: boolean
-        default: true
-  chat:
-    type: object
-    properties:
-      visited:
+      hp:
+        type: integer
+      maxHp:
+        type: integer
+      mp:
+        type: integer
+      maxMp:
+        type: integer
+      level:
+        type: integer
+      xp:
+        type: integer
+      xpToNext:
+        type: integer
+      gold:
+        type: integer
+      attack:
+        type: integer
+      defense:
+        type: integer
+      inventory:
         type: array
         items:
-          type: integer
-
-# Whether to publish as 'Anonymous' instead of under your username.
-# is_anonymous: false
-
-# Self-explanatory.
-# ratings_disabled: false
-
-# This is here for future cases where ex. you need user secrets,
-#    but currently does nothing.
-# permissions:
+          type: string
+      statusEffects:
+        type: array
+        items:
+          type: string
+      combatLog:
+        type: array
+        items:
+          type: string
+      party:
+        type: object
+  chat:
+    type: object
+    properties: {}
 
 # extension_id is automatically generated on push with a new project;
 #    you should not make or set this value.
 # github_path will be added if it does not exist. It is the URL of the repo.
-
